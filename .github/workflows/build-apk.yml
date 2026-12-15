@@ -21,7 +21,7 @@ jobs:
           else
             FOUND=$(find . -maxdepth 3 -name "settings.gradle.kts" | head -n 1)
             if [ -z "$FOUND" ]; then
-              echo "ERROR: Khong tim thay settings.gradle.kts va thu muc app/. Hay tai day du toan bo tep trong file .zip len repo GitHub (khong chi rieng file build-apk.yml)."
+              echo "ERROR: Khong tim thay settings.gradle.kts va thu muc app/."
               exit 1
             fi
             DIR=$(dirname "$FOUND")
@@ -34,8 +34,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        shell: bash
+        run: |
+          SDK_MANAGER=$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" -name "sdkmanager" -type f 2>/dev/null | head -n 1)
+          if [ -n "$SDK_MANAGER" ]; then
+            yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+          fi
 
       - name: Set up Gradle 8.10.2
         uses: gradle/actions/setup-gradle@v4
