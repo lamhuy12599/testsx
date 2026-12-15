@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">An Tâm Xe</string>
+    <string name="tile_label">Giảm say xe</string>
+    <string name="notification_channel_name">Lớp phủ giảm say xe</string>
+    <string name="notification_channel_desc">Giữ các chấm chuyển động hoạt động ổn định trên màn hình khác</string>
+    <string name="notification_title">An Tâm Xe đang hoạt động</string>
+    <string name="notification_body">Các chấm giảm say xe đang hiển thị phía trên các ứng dụng khác.</string>
+    <string name="action_turn_off">Tắt lớp phủ</string>
+</resources>
